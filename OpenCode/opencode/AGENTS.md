@@ -259,4 +259,16 @@ After completing complex features or workflows, **always include a "Flow Proses"
 
 ---
 
+## 12. Tool & MCP Selection Priority Rules
+
+1. **Check MCP Tools First**: Before invoking any built-in skill, shell workaround, or in-app tool, ALWAYS inspect and check the availability/status of relevant **MCP (Model Context Protocol) servers and tools** available in the current session (e.g., calling `*.status` or listing connected MCP tools).
+2. **Prioritize Connected MCP Over Built-in Skills**: If a connected MCP server provides the required capability (such as `browse` MCP using the user's real browser), **prioritize the MCP tool over built-in skills** (such as the in-app `browser` skill), especially when built-in skills may hit sandbox/permission restrictions (e.g., `Permission denied: edit`).
+3. **Browser Task Workflow**:
+   - Step 1: Check `browse.status` (or equivalent browser MCP availability).
+   - Step 2: If connected, use the MCP tool (`browse.*`) for navigation, interaction, and screenshots.
+   - Step 3: Only fall back to built-in/in-app skills if no relevant MCP server is available or connected.
+4. **Orchestrator / Subagent Transparency**: When delegating tasks to subagents or reporting tool failures, explicitly state which MCP tools were checked and why a fallback tool was chosen.
+
+---
+
 ✅ Following these rules, the AI agent will provide **smart, language-agnostic, reliable, and production-ready help** for software projects — always with a final **task summary** and **flow proses** for clarity.

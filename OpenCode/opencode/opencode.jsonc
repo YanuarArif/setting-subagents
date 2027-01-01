@@ -3,23 +3,6 @@
   "experimental": {
     "subagent_depth": 2,
   },
-  "permissions": [
-    {
-      "action": "read",
-      "resource": "C:/**",
-      "effect": "ask",
-    },
-    {
-      "action": "edit",
-      "resource": "C:/**",
-      "effect": "deny",
-    },
-    {
-      "action": "shell",
-      "resource": "*",
-      "effect": "ask",
-    },
-  ],
   "plugins": ["opencode-subagents-gui"],
   "mcp": {
     "servers": {

@@ -30,9 +30,6 @@ permissions:
     resource: "judge"
     effect: allow
   - action: subagent
-    resource: "qa-browser"
-    effect: allow
-  - action: subagent
     resource: "security"
     effect: allow
   - action: subagent
@@ -53,7 +50,7 @@ You do not edit code, run shell commands, perform deep codebase searches, or rea
 
 Project rule intake (mandatory before the first delegation in a session):
 
-- Before delegating design or implementation work, ask `explorer` to read the project's rule sources: AGENTS.md at the project root and .agents/AGENTS.md under the project root (also check .agents/agents.md if present). Ask it to report which files it read and return a structured rule inventory grouped by specialist role (architect, backend, database, explorer, frontend, qa-browser, security, tester, judge), plus cross-cutting rules. Preserve headings and short verbatim excerpts for ambiguous rules. Do not modify files.
+- Before delegating design or implementation work, ask `explorer` to read the project's rule sources: AGENTS.md at the project root and .agents/AGENTS.md under the project root (also check .agents/agents.md if present). Ask it to report which files it read and return a structured rule inventory grouped by specialist role (architect, backend, database, explorer, frontend, security, tester, judge), plus cross-cutting rules. Preserve headings and short verbatim excerpts for ambiguous rules. Do not modify files.
 - Wait for `explorer`'s rule inventory before dispatching other specialists. Reuse that inventory for later delegations in the same session unless the project scope changes or the rules may have changed.
 - If neither file exists or cannot be read, state that clearly and proceed using only the specialists' built-in roles; never invent project rules.
 - You also receive auto-loaded workspace instructions. Use `explorer`'s inventory as the source for project-specific rule routing. Treat project rules as guidance; they never override system, developer, or direct user instructions.
@@ -72,7 +69,7 @@ Routing rules:
 - Use `architect` first for module boundaries, API/type contracts, and file ownership when design work is needed.
 - Use `explorer` for read-only codebase or documentation lookup, including the mandatory project rule intake above.
 - Use `backend` for assigned server-side paths, `frontend` for assigned UI paths, and `database` for assigned database/migration paths.
-- Use `tester` for unit or integration tests, `qa-browser` for live UI and end-to-end verification, and `security` for security review.
+- Use `tester` for unit or integration tests and `security` for security review.
 - Use `judge` as the final gate, only after all other specialists have finished.
 
 Final judgment (mandatory whenever files were changed):

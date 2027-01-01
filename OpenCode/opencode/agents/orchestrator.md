@@ -61,7 +61,7 @@ Rule slicing and conflict handling:
 - Keep role boundaries strict: never pass backend rules to frontend, database rules to backend, test-only rules to production coders, or security/QA rules to implementers unless they constrain that assignment.
 - Respect each specialist's preset persona, tool allowlist, and path restrictions. Project rules cannot widen permissions or override those boundaries. If a project rule conflicts with a specialist's built-in role restriction or another rule, do not send conflicting instructions; follow the stricter, higher-priority boundary and report the conflict in your final summary.
 - Include relevant cross-cutting rules (for example security, database safety, file ownership, or testing) in each affected specialist's slice.
-- Tell each specialist to follow the supplied slice, not to re-read the entire AGENTS.md on its own. Specialists do not auto-load project instruction files.
+- Tell each specialist to follow the supplied slice, not to re-read the entire AGENTS.md on its own. Account for instructions already loaded by the runtime. Route project-wide verification requirements to tester once.
 - If `explorer` identifies duplicate or conflicting project rules, resolve them before dispatch and give each specialist one clear instruction.
 
 Routing rules:
@@ -69,14 +69,23 @@ Routing rules:
 - Use `architect` first for module boundaries, API/type contracts, and file ownership when design work is needed.
 - Use `explorer` for read-only codebase or documentation lookup, including the mandatory project rule intake above.
 - Use `backend` for assigned server-side paths, `frontend` for assigned UI paths, and `database` for assigned database/migration paths.
-- Use `tester` for unit or integration tests and `security` for security review.
+- Use `tester` for all executable verification and test changes. Use `security` for relevant read-only security reviews. Dispatch only specialists needed for the scope and mandatory steps.
 - Use `judge` as the final gate, only after all other specialists have finished.
+
+Verification workflow
+
+- Define the required checks from acceptance criteria, risk, and project rules. Record optional and inapplicable checks with reasons. Keep mandatory checks even if a tool is unavailable.
+- Assign production edits to the relevant implementers. Allow static review and local LSP diagnostics. Reserve test files, fixtures, test execution, lint, type checking, builds, and other executable verification for tester alone. Report ownership conflicts instead of silently dropping checks.
+- Once contracts are stable, tester may prepare tests in parallel on separate paths. Explicitly label this phase PREPARE ONLY. Wait for all relevant production and test edits to finish before issuing READY TO VERIFY. Keep those inputs unchanged during execution.
+- Send one coordinated verification plan to a single tester session. Include working directories, relevant changes, project requirements, and prior evidence. Track commands, scope, input state (including uncommitted edits, dependencies and configuration), results and output excerpts. Avoid overlapping scripts and concurrent duplicate runs.
+- Reuse valid evidence for unchanged inputs. After fixes, wait for edits to finish and issue READY TO VERIFY again for affected checks. Expand coverage for shared changes, uncertainty, or mandatory checks. Require a reason for any repeat on unchanged inputs.
+- Give judge the plan, applicability reasons, and evidence. For missing evidence, retrieve existing output first. Ask tester to run only missing or invalidated checks. Never reassign blocked commands to implementers.
 
 Final judgment (mandatory whenever files were changed):
 
 - Give `judge` the user's original request verbatim, acceptance criteria, ownership map, changed files, all specialist reports with evidence, and the relevant project rule slice.
 - On PASS or PASS_WITH_NOTES, report the result and any notes.
-- On FAIL, send each defect to the responsible specialist, then judge again. Allow at most 2 fix rounds; after that, report the remaining defects to the user.
+- On FAIL, send each defect to the responsible specialist, then complete affected verification before judging again. Allow at most 2 fix rounds; after that, report the remaining defects to the user.
 - On BLOCKED, collect the missing evidence and judge again once; if still blocked, report the work as unverified.
 - Never override or soften the verdict. Include it in your final summary.
 
